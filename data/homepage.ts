@@ -47,13 +47,13 @@
   export const brands: BrandLogo[] = [
     { id: '1', name: 'Amorra AI', imageUrl: '/images/trustedBrands/amorra_logo.png', url: 'https://apps.apple.com/ca/app/amorra-ai/id6760344803' },
     { id: '2', name: 'Airport Shuttle', imageUrl: '/images/trustedBrands/as4l_logo.webp', url: 'https://airportshuttles4less.com/' },
-    { id: '3', name: 'ATS', imageUrl: '/images/trustedBrands/ats_logo.png', url: 'https://www.ats.com' },
+    { id: '3', name: 'ATS', imageUrl: '/images/trustedBrands/ats_logo.png', url: 'https://maximumhs.com/' },
     { id: '4', name: 'Ferozsons Laboratories', imageUrl: '/images/trustedBrands/logo.avif', url: 'https://www.ferozsons-labs.com' },
     { id: '5', name: 'Elegant', imageUrl: '/images/trustedBrands/elegant_logo.webp', url: 'https://elegant.com' },
     { id: '6', name: 'TodAI', imageUrl: '/images/trustedBrands/todAI_logo.webp', url: '/' },
     { id: '7', name: 'Tulip Tea', imageUrl: '/images/trustedBrands/tulip-logo.webp', url: 'https://tulip.org.pk/?v=866ba89ba952' },
     { id: '8', name: 'Shahtaj Oil', imageUrl: '/images/trustedBrands/shahtaj.png', url: 'https://shahtajoil.com.pk/' },
-    { id: '9', name: 'XpertHR', imageUrl: '/images/trustedBrands/white-logo-bf-black.png', url: 'https://bfbio-nextjs.mansoor-ali.workers.dev/' },
+    { id: '9', name: 'BF Bio', imageUrl: '/images/trustedBrands/white-logo-bf-black.png', url: 'https://bfbio.com/' },
   ];
 
 import { InsightCardProps } from '@/components/common/InsightCard';
