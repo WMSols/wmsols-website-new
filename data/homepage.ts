@@ -54,6 +54,8 @@
     { id: '7', name: 'Tulip Tea', imageUrl: '/images/trustedBrands/tulip-logo.webp', url: 'https://tulip.org.pk/?v=866ba89ba952' },
     { id: '8', name: 'Shahtaj Oil', imageUrl: '/images/trustedBrands/shahtaj.png', url: 'https://shahtajoil.com.pk/' },
     { id: '9', name: 'BF Bio', imageUrl: '/images/trustedBrands/white-logo-bf-black.png', url: 'https://bfbio.com/' },
+    { id: '10', name: 'IDOF', imageUrl: '/images/trustedBrands/idof-logo.png', url: 'https://order.online/store/idof-chicago-2170' },
+    { id: '11', name: 'SALT', imageUrl: '/images/trustedBrands/salt-logo.png', url: 'https://www.saltchicago.com/' },
   ];
 
 import { InsightCardProps } from '@/components/common/InsightCard';
