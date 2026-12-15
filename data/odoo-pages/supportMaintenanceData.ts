@@ -2,7 +2,7 @@ export const supportHeroData = {
   title: "Reliable Odoo",
   titleHighlight: "Support & Maintenance",
   description: "Keep your operations running smoothly. Our full-stack team provides proactive monitoring, critical bug fixes, server administration, and continuous performance optimization.",
-  imageSrc: "/images/odoo-pages/support-and-maintain.png",
+  imageSrc: "/images/odoo-pages/Support-and-maintain.png",
   imageAlt: "IT support team in a server room",
 };
 
