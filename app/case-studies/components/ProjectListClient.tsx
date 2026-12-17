@@ -52,10 +52,12 @@ useEffect(() => {
 
   const isInitialView = activeCategory === 'All' && currentPage === 1;
   const displayProjects: CaseStudy[] | typeof dummyProjects = isInitialView
-    ? (data ?? initialProjects ?? (fetchFailed ? dummyProjects : []))
+    ? (initialProjects ?? data ?? (fetchFailed ? dummyProjects : []))
     : (data ?? []);
 
-  const totalPages = pagination?.pageCount ?? initialPagination?.pageCount ?? 1;
+  const totalPages = isInitialView
+    ? (initialPagination?.pageCount ?? pagination?.pageCount ?? 1)
+    : (pagination?.pageCount ?? 1);
 
   return (
     <div id="projects" className="max-w-7xl mx-auto px-4 sm:px-12 py-16 font-sans">
