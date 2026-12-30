@@ -133,6 +133,7 @@ export async function fetchBlogs(
   url.searchParams.set('populate', '*');
   url.searchParams.set('pagination[page]', String(page));
   url.searchParams.set('pagination[pageSize]', String(pageSize));
+  url.searchParams.set('sort', 'date:desc');
   if (category && category !== 'All') {
     url.searchParams.set('filters[category][name][$eqi]', category);
   }
