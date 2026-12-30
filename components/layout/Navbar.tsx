@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -65,6 +65,7 @@ export const Navbar: React.FC = () => {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const categorySwitchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Determine theme based on route
   const isLightMode =
@@ -86,13 +87,36 @@ export const Navbar: React.FC = () => {
     return () => { document.body.style.overflow = 'unset'; };
   }, [isOpen]);
 
+  const cancelCategorySwitch = useCallback(() => {
+    if (categorySwitchTimer.current) {
+      clearTimeout(categorySwitchTimer.current);
+      categorySwitchTimer.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => cancelCategorySwitch(), [cancelCategorySwitch]);
+
   // Handlers
   const handleDesktopMouseEnter = useCallback((navItem: NavItem) => {
+    cancelCategorySwitch();
     setHoveredItem(navItem.item);
     if (navItem.children?.length) {
       setActiveCategory(navItem.children[0].item);
     }
-  }, []);
+  }, [cancelCategorySwitch]);
+
+  const handleDesktopMouseLeave = useCallback(() => {
+    cancelCategorySwitch();
+    setHoveredItem(null);
+  }, [cancelCategorySwitch]);
+
+  const handleCategoryHover = useCallback((category: string) => {
+    cancelCategorySwitch();
+    categorySwitchTimer.current = setTimeout(() => {
+      setActiveCategory(category);
+      categorySwitchTimer.current = null;
+    }, 150);
+  }, [cancelCategorySwitch]);
 
   const toggleMobileExpand = (item: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -143,7 +167,7 @@ export const Navbar: React.FC = () => {
                 key={navItem.item}
                 className="h-full flex items-center"
                 onMouseEnter={() => handleDesktopMouseEnter(navItem)}
-                onMouseLeave={() => setHoveredItem(null)}
+                onMouseLeave={handleDesktopMouseLeave}
               >
                 <Link
                   href={navItem.href}
@@ -187,8 +211,9 @@ export const Navbar: React.FC = () => {
                                 <Link
                                   href={child.href}
                                   className={`flex items-center cursor-pointer gap-3 text-sm w-full text-left transition-colors ${childAccent}`}
-                                  onMouseEnter={() => setActiveCategory(child.item)}
+                                  onMouseEnter={() => handleCategoryHover(child.item)}
                                   onClick={() => {
+                                    cancelCategorySwitch();
                                     setHoveredItem(null);
                                     // 3. Track sub-menu clicks
                                     trackNavClick(child.item, child.href);
@@ -202,7 +227,7 @@ export const Navbar: React.FC = () => {
                           })}
                         </ul>
                       </div>
-                      <div className="w-5/12 p-6 bg-white">
+                      <div className="w-5/12 p-6 bg-white" onMouseEnter={cancelCategorySwitch}>
                         <ul className="space-y-4">
                           {navItem.children?.find(c => c.item === activeCategory)?.children?.map((grandchild) => (
                             <li key={grandchild.item}>

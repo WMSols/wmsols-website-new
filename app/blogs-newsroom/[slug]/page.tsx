@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import { blogPosts } from '@/data/blogs-newsroom';
-import { fetchBlogBySlug, getExcerpt, getImageUrl } from '@/lib/strapi';
+import { fetchBlogBySlug, getExcerpt, getImageUrl, type Blog } from '@/lib/strapi';
 import { clipText, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { blogPosting, breadcrumbList } from '@/lib/structured-data';
@@ -19,35 +19,41 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function resolveLiveBlog(slug: string): Promise<{ liveBlog: Blog | null; cmsFailed: boolean }> {
   try {
-    const { slug } = await params;
-    const liveBlog = await fetchBlogBySlug(slug).catch(() => null);
-
-    if (liveBlog) {
-      const description = clipText(getExcerpt(liveBlog.description) || liveBlog.title);
-      const image = getImageUrl(liveBlog.image);
-      return pageMetadata({
-        title: liveBlog.title,
-        description,
-        path: `/blogs-newsroom/${liveBlog.slug}`,
-        image,
-        type: 'article',
-      });
-    }
-
-    const localPost = blogPosts.find((post) => post.slug === slug);
-    if (localPost) {
-      return pageMetadata({
-        title: localPost.title,
-        description: clipText(localPost.excerpt || localPost.title),
-        path: `/blogs-newsroom/${localPost.slug}`,
-        image: localPost.imageUrl,
-        type: 'article',
-      });
-    }
+    return { liveBlog: await fetchBlogBySlug(slug), cmsFailed: false };
   } catch {
-    // Fall through to a stable title. Do not throw from metadata.
+    return { liveBlog: null, cmsFailed: true };
+  }
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const { liveBlog, cmsFailed } = await resolveLiveBlog(slug);
+
+  if (liveBlog) {
+    const description = clipText(getExcerpt(liveBlog.description) || liveBlog.title);
+    const image = getImageUrl(liveBlog.image);
+    return pageMetadata({
+      title: liveBlog.title,
+      description,
+      path: `/blogs-newsroom/${liveBlog.slug}`,
+      image,
+      type: 'article',
+    });
+  }
+
+  if (!cmsFailed) notFound();
+
+  const localPost = blogPosts.find((post) => post.slug === slug);
+  if (localPost) {
+    return pageMetadata({
+      title: localPost.title,
+      description: clipText(localPost.excerpt || localPost.title),
+      path: `/blogs-newsroom/${localPost.slug}`,
+      image: localPost.imageUrl,
+      type: 'article',
+    });
   }
 
   return { title: 'Article | WMsols' };
@@ -55,8 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-
-  const liveBlog = await fetchBlogBySlug(slug).catch(() => null);
+  const { liveBlog, cmsFailed } = await resolveLiveBlog(slug);
 
   if (liveBlog) {
     const imageUrl = getImageUrl(liveBlog.image);
@@ -80,11 +85,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           image: imageUrl,
         })}
       />
-      <article className="min-h-screen bg-white text-gray-900 font-sans py-20 px-4 sm:px-6 lg:px-8">
+      <article className="min-h-screen bg-white text-gray-900 font-sans pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <Link
             href="/blogs-newsroom"
-            className="text-sm text-gray-500 hover:text-gray-900 hover:underline mb-8 inline-flex items-center gap-1.5 transition-colors"
+            className="text-sm text-gray-500 hover:text-gray-900 hover:underline mb-8 inline-flex items-center gap-1.5 py-2 transition-colors"
           >
             &larr; Back to posts
           </Link>
@@ -116,7 +121,10 @@ export default async function BlogPostPage({ params }: PageProps) {
     );
   }
 
-  // ── Local fallback ──────────────────────────────────────────────────────────
+  // CMS is reachable and this slug is not a live post — do not serve dummy content.
+  if (!cmsFailed) notFound();
+
+  // ── Local fallback (CMS unavailable) ────────────────────────────────────────
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) notFound();
 
@@ -139,11 +147,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         image: post.imageUrl,
       })}
     />
-    <article className="min-h-screen bg-white text-gray-900 font-sans py-20 px-4 sm:px-6 lg:px-8">
+    <article className="min-h-screen bg-white text-gray-900 font-sans pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         <Link
           href="/blogs-newsroom"
-          className="text-sm text-gray-500 hover:text-gray-900 hover:underline mb-8 inline-flex items-center gap-1.5 transition-colors"
+          className="text-sm text-gray-500 hover:text-gray-900 hover:underline mb-8 inline-flex items-center gap-1.5 py-2 transition-colors"
         >
           &larr; Back to posts
         </Link>

@@ -1,8 +1,8 @@
 export const heroData = {
   badge: "Official Odoo Partner",
-  headlineStart: "We Build",
-  headlineHighlight: "Scalable ERP Solutions",
-  headlineEnd: "That Drive Growth",
+  headlineStart: "Scalable",
+  headlineHighlight: "ERP Solutions",
+  headlineEnd: "",
   description:
     "From deep backend customizations to seamless enterprise migrations, WMSols leverages the power of Odoo to transform your business operations with clean code, modern architecture, and tailored workflows.",
   primaryCTA: { label: "Start Your Project \u2192", href: "/contact" },

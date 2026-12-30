@@ -154,7 +154,7 @@ export async function fetchBlogBySlug(slug: string): Promise<Blog | null> {
     headers: buildHeaders(),
     next: { revalidate: 60 },
   });
-  if (!res.ok) return null;
+  if (!res.ok) throw new Error(`Failed to fetch blog: ${res.status} ${res.statusText}`);
 
   const json: BlogsResponse = await res.json();
   return json.data?.[0] ?? null;

@@ -16,7 +16,7 @@ export default function SubPageHero({ title, titleHighlight, description, imageS
           
           {/* Text Content */}
           <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-6">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-6">
               {title} <span className="text-blue-600">{titleHighlight}</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8">
